@@ -66,3 +66,7 @@ posture-runs/
 
 # benchmark runner output (one dir per run)
 benchmark-results/
+
+.secrets.baseline
+docs/codebase-notes.md
+docs/superpowers/
