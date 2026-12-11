@@ -487,7 +487,7 @@ runtime supports it.
 
 ## Configuration
 
-**Database** (`config.json`, `ARTEX_PG_DSN`, or `ARTEX_PG_*` environment variables — see [External PostgreSQL](#external-postgresql)):
+**Database** (`config.json`, `ARTEX_PG_DSN`, or `ARTEX_PG_*` environment variables, see [External PostgreSQL](#external-postgresql)):
 
 ```json
 {
@@ -511,7 +511,7 @@ runtime supports it.
 (for example `https://api.openai.com/v1`).
 
 **OpenAI-compatible gateways**: any provider that serves an OpenAI-style
-`/v1/chat/completions` endpoint works through the **OpenAI** format — no dedicated format
+`/v1/chat/completions` endpoint works through the **OpenAI** format, no dedicated format
 needed. Create a profile with format **OpenAI**, set **Base URL** to the gateway's `/v1`
 root, paste the key, then click the **↻** button next to *Model* to load the provider's
 catalog (`GET /v1/models`) and pick a model; models the provider adds later appear on the
@@ -596,7 +596,7 @@ recording proxy).
 
 ### External PostgreSQL
 
-ARTEX already supports an external PostgreSQL 16+ instance — the `postgres` service in
+ARTEX already supports an external PostgreSQL 16+ instance, the `postgres` service in
 `docker-compose.yml` is only the bundled default. Because the database is startup configuration and
 the system's single source of truth, there is no runtime database switcher in the UI: change the
 environment variables and restart the server to point at another instance.
@@ -607,15 +607,15 @@ Configure the connection with either a full connection string or individual part
   `postgres://artex:pass@db.example.internal:5432/artex?sslmode=require`). When set, it takes
   precedence over the `ARTEX_PG_*` variables and you are responsible for percent-encoding any
   URL-special characters in the username or password.
-- **`ARTEX_PG_*` parts** (recommended when passwords contain `/`, `?`, `%`, `@`, `:`, or spaces —
+- **`ARTEX_PG_*` parts** (recommended when passwords contain `/`, `?`, `%`, `@`, `:`, or spaces ,
   ARTEX percent-encodes the user and password and removes `ARTEX_PG_PASSWORD` from the environment
   at startup):
-  - `ARTEX_PG_HOST` — PostgreSQL host
-  - `ARTEX_PG_PORT` — PostgreSQL port (default `5432`)
-  - `ARTEX_PG_USER` — database user
-  - `ARTEX_PG_PASSWORD` — database password (raw, not URL-encoded)
-  - `ARTEX_PG_DBNAME` — database name
-  - `ARTEX_PG_SSLMODE` — TLS mode (`disable`, `require`, `verify-ca`, `verify-full`)
+  - `ARTEX_PG_HOST`, PostgreSQL host
+  - `ARTEX_PG_PORT`, PostgreSQL port (default `5432`)
+  - `ARTEX_PG_USER`, database user
+  - `ARTEX_PG_PASSWORD`, database password (raw, not URL-encoded)
+  - `ARTEX_PG_DBNAME`, database name
+  - `ARTEX_PG_SSLMODE`, TLS mode (`disable`, `require`, `verify-ca`, `verify-full`)
 
 #### Compose without the bundled `postgres` service
 
